@@ -1,0 +1,8 @@
+{
+  "description": "A guide hub for open-source food delivery and rideshare projects based on Enatega, covering Android, iOS, and website apps.",
+  "entry": "index.html",
+  "name": "Food Delivery and Rideshare",
+  "platformVersion": 15,
+  "runtime": "static",
+  "slug": "food-delivery-and-rideshare"
+}

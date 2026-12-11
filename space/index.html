@@ -1,0 +1,776 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="icon" href="data:,"/>
+<title>Food Delivery and Rideshare — Build Hub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef3f2; --surface:#ffffff; --surface2:#e2ecea; --ink:#10262b; --muted:#5a6f73; --line:#cfddd9;
+  --teal:#0f4c5c; --teal2:#0b3542; --orange:#ff5c28; --orange2:#ff8a3d; --amber:#ffb703; --green:#14967f;
+  --radius:20px; --shadow:0 12px 32px rgba(11,53,66,.12);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#08181d; --surface:#0f272e; --surface2:#14333c; --ink:#e8f2f0; --muted:#9db8b4; --line:#23444d; --shadow:0 12px 32px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));line-height:1.55}
+h1,h2,h3{font-family:Sora,sans-serif;line-height:1.08;margin:0}
+a{color:var(--teal)} @media(prefers-color-scheme:dark){a{color:#7dd3c8}}
+button,[role="button"]{min-height:44px}
+img{max-width:100%;display:block}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 56px}
+
+/* Hero */
+.hero{background:var(--teal2);color:#fff;border-radius:0 0 28px 28px;overflow:hidden}
+.hero-inner{max-width:1120px;margin:0 auto;padding:28px 18px 0}
+.pill{display:inline-flex;gap:8px;align-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:800;letter-spacing:.02em}
+.pill i{width:8px;height:8px;background:var(--amber);border-radius:50%;display:block}
+.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);margin:18px 0 14px;max-width:760px}
+.hero h1 em{font-style:normal;color:var(--orange2)}
+.hero p.lead{font-size:1.08rem;color:#cfe6e1;max-width:680px;margin:0 0 20px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 18px;border-radius:999px;font-weight:800;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:.95rem}
+.btn-orange{background:var(--orange);color:#fff}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.45)}
+.btn-teal{background:var(--teal);color:#fff}
+.btn-outline{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hero-img{border-radius:18px 18px 0 0;overflow:hidden;margin-top:6px}
+.hero-img img{width:100%;aspect-ratio:16/8.2;object-fit:cover}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.15)}
+.stat{background:var(--teal2);padding:14px 16px}
+.stat b{font-family:Sora,sans-serif;font-size:1.25rem;display:block}
+.stat span{font-size:.82rem;color:#a9c8c2}
+
+/* Nav chips */
+.chips{display:flex;gap:8px;flex-wrap:wrap;padding:18px 0 4px}
+.chips a{text-decoration:none;background:var(--surface);border:1px solid var(--line);color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:700;font-size:.9rem;min-height:44px;display:inline-flex;align-items:center}
+
+section{margin-top:44px}
+.sec-head{max-width:720px;margin-bottom:18px}
+.sec-head h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin-bottom:8px}
+.sec-head p{color:var(--muted);margin:0}
+.label{font-family:"JetBrains Mono",monospace;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--orange);margin-bottom:8px}
+
+/* Platform tabs */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.tab{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit;font-size:.95rem}
+.tab[aria-selected="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.panel-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px}
+.panel h3{font-size:1.35rem;margin-bottom:8px}
+.panel p{color:var(--muted)}
+.checklist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.checklist li{display:flex;gap:10px;align-items:flex-start}
+.checklist li::before{content:"✓";flex:0 0 26px;height:26px;border-radius:50%;background:#e6f4ef;color:#0b6b52;display:grid;place-items:center;font-weight:900;font-size:.85rem;margin-top:1px}
+@media(prefers-color-scheme:dark){.checklist li::before{background:#143d36;color:#6ee7b7}}
+.panel-grid>*,.split>*,.grid>*,.proj>*{min-width:0}
+.code{background:#0b1e24;color:#d6f0e8;border-radius:14px;padding:16px;font-family:"JetBrains Mono",monospace;font-size:.82rem;line-height:1.7;overflow-x:auto;white-space:pre-wrap;word-break:break-word;max-width:100%}
+.code .c{color:#7aa8a0}
+.copyrow{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.copybtn{background:var(--surface2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font-weight:800;cursor:pointer;font-family:inherit}
+.copied{font-size:.85rem;color:var(--green);font-weight:800}
+
+/* Modules */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card .icon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;margin-bottom:12px;background:var(--surface2)}
+.card h3{font-size:1.05rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.93rem;margin:0}
+.card .tag{display:inline-block;margin-top:12px;font-family:"JetBrains Mono",monospace;font-size:.72rem;font-weight:700;background:var(--surface2);padding:5px 8px;border-radius:999px}
+.notice{background:#fff7e8;border:1px solid #f2d492;color:#5c4300;border-radius:16px;padding:16px 18px;margin-top:14px}
+@media(prefers-color-scheme:dark){.notice{background:#2a2110;border-color:#5c4a1a;color:#fde68a}}
+.notice strong{display:block;margin-bottom:4px}
+
+/* Architecture */
+.arch{background:var(--teal2);color:#fff;border-radius:var(--radius);padding:22px}
+.arch-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:16px}
+.arch-box{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:14px;text-align:center}
+.arch-box b{display:block;font-family:Sora,sans-serif;font-size:.92rem}
+.arch-box span{font-size:.8rem;color:#b9d6d1}
+.arch-mid{text-align:center;font-size:1.3rem;padding:8px 0;color:var(--amber)}
+.arch-core{background:var(--orange);border-radius:14px;padding:14px;text-align:center;font-weight:800}
+.arch-base{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
+
+/* Projects */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.filter{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit}
+.filter[aria-pressed="true"]{background:var(--orange);color:#fff;border-color:var(--orange)}
+.proj{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.proj-card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column}
+.proj-card h3{font-size:1.1rem}
+.proj-card .repo{font-family:"JetBrains Mono",monospace;font-size:.78rem;color:var(--muted);margin:4px 0 10px;word-break:break-all}
+.proj-card p{color:var(--muted);font-size:.93rem;margin:0 0 12px;flex:1}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.meta span{font-size:.75rem;font-weight:800;background:var(--surface2);padding:5px 9px;border-radius:999px}
+.badge-food{background:#ffe8dd!important;color:#9a3412}.badge-ride{background:#dbeafe!important;color:#1e40af}.badge-both{background:#dcfce7!important;color:#166534}.badge-upi{background:#fef3c7!important;color:#92400e}
+@media(prefers-color-scheme:dark){.badge-food{background:#431407!important;color:#fdba74}.badge-ride{background:#172554!important;color:#93c5fd}.badge-both{background:#052e16!important;color:#86efac}.badge-upi{background:#451a03!important;color:#fcd34d}}
+.upi-hero{background:var(--teal);color:#fff;border-radius:var(--radius);padding:22px}
+.upi-hero h3{font-size:1.4rem;margin-bottom:8px}
+.upi-hero p{color:#cfe6e1;margin:0}
+.upi-big{font-family:Sora,sans-serif;font-size:clamp(2rem,5vw,3rem);line-height:1;color:#fff}
+.upi-big small{font-size:1rem;font-family:Manrope,sans-serif;font-weight:700;color:#a9c8c2}
+.upi-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.upi-check{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.upi-check label{font-weight:800;display:block;margin-bottom:8px}
+.upi-inputrow{display:flex;gap:8px;flex-wrap:wrap}
+.upi-inputrow input{flex:1;min-width:160px;padding:13px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-weight:700}
+.upi-result{margin-top:14px;border-radius:14px;padding:14px 16px;background:var(--surface2);font-size:.94rem}
+.upi-result strong{display:block;margin-bottom:4px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.flow div{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+.flow b{display:block;margin-bottom:4px;font-size:.92rem}
+.flow span{font-size:.85rem;color:var(--muted)}
+.xlist{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:10px}
+.xlist li{display:flex;gap:10px;align-items:flex-start}
+.xlist li::before{content:"✕";flex:0 0 26px;height:26px;border-radius:50%;background:#fde8e0;color:#9a3412;display:grid;place-items:center;font-weight:900;font-size:.85rem;margin-top:1px}
+@media(prefers-color-scheme:dark){.xlist li::before{background:#431407;color:#fdba74}}
+.route-box{background:var(--teal);color:#fff;border-radius:var(--radius);padding:22px;margin-top:14px}
+.route-box h3{font-size:1.3rem;margin-bottom:8px}
+.route-box p{color:#cfe6e1;margin:0}
+.route-box p+p{margin-top:10px}
+.route-box strong{color:#fff}
+@media(max-width:820px){.upi-grid,.flow{grid-template-columns:1fr}}
+
+/* Offline + Mesh */
+.signal-demo{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px}
+.signal-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.signal-btn{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);padding:9px 16px;border-radius:999px;font-weight:800;cursor:pointer;font-family:inherit}
+.signal-btn[aria-pressed="true"]{background:var(--teal);color:#fff;border-color:var(--teal)}
+.signal-screen{border-radius:14px;padding:16px;background:var(--surface2);font-size:.94rem}
+.signal-screen strong{display:block;margin-bottom:4px;font-size:1rem}
+.signal-queue{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.signal-queue span{font-size:.78rem;font-weight:800;background:var(--surface);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
+.mesh-hero{background:#10262b;color:#fff;border-radius:var(--radius);padding:22px}
+@media(prefers-color-scheme:dark){.mesh-hero{background:#0b3542}}
+.mesh-hero h3{font-size:1.4rem;margin-bottom:8px}
+.mesh-hero p{color:#cfe6e1;margin:0}
+.mesh-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+.mesh-stat{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:12px;text-align:center}
+.mesh-stat b{display:block;font-family:Sora,sans-serif;font-size:1.05rem}
+.mesh-stat span{font-size:.78rem;color:#b9d6d1}
+.mesh-viz{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px;margin-top:14px}
+.mesh-chain{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:16px 0 8px}
+.mesh-node{flex:0 0 auto;text-align:center;width:72px}
+.mesh-node .dot{width:52px;height:52px;border-radius:50%;background:var(--surface2);border:2px solid var(--line);display:grid;place-items:center;font-size:1.25rem;margin:0 auto 6px}
+.mesh-node.active .dot{background:var(--teal);border-color:var(--teal)}
+.mesh-node span{font-size:.72rem;font-weight:800;color:var(--muted);display:block;line-height:1.3}
+.mesh-link{flex:1 1 12px;height:3px;background:var(--line);border-radius:999px;min-width:12px;margin-bottom:22px}
+.mesh-link.active{background:var(--orange)}
+.can-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+@media(max-width:820px){.mesh-stats{grid-template-columns:1fr 1fr}.can-grid{grid-template-columns:1fr}.mesh-node{width:58px}.mesh-node .dot{width:44px;height:44px}}
+
+/* Split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center}
+.split img{border-radius:var(--radius);width:100%;aspect-ratio:4/3;object-fit:cover}
+.roadmap{counter-reset:step;list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.roadmap li{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px 16px 62px;position:relative}
+.roadmap li::before{counter-increment:step;content:counter(step);position:absolute;left:16px;top:16px;width:32px;height:32px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:900;font-family:Sora,sans-serif}
+.roadmap b{display:block;margin-bottom:3px}
+.roadmap span{color:var(--muted);font-size:.93rem}
+table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+th,td{text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);font-size:.93rem;vertical-align:top}
+th{font-family:Sora,sans-serif;background:var(--surface2)}
+tr:last-child td{border-bottom:0}
+.tablewrap{overflow:hidden;border-radius:16px}
+footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
+footer a{font-weight:700}
+@media(max-width:820px){
+  .grid,.proj,.panel-grid,.split{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .arch-row{grid-template-columns:1fr 1fr}
+  .arch-base{grid-template-columns:1fr 1fr}
+  .hero-img img{aspect-ratio:16/10}
+  table,thead,tbody,tr,th,td{display:block}
+  thead{display:none}
+  td{border-bottom:0;padding:6px 14px}
+  tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  td::before{content:attr(data-l);display:block;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="pill"><i></i> Open-source build hub · Enatega-based</span>
+    <h1>One platform for <em>food delivery</em> &amp; <em>rideshare</em> — on Android, iOS &amp; Web.</h1>
+    <p class="lead">Start from Enatega's multivendor system, add a rideshare layer from proven open-source projects, and ship all three platforms from mostly one codebase: React Native + Expo for mobile, Next.js / React for web. For India, add open-source UPI checkout — 0% gateway fee, with the fee-free limit at ₹2,000 per payment. And when the signal fails, the apps queue and retry instead of losing the order — with a Bitchat Bluetooth mesh fallback for ride messages when there's no network at all.</p>
+    <div class="hero-actions">
+      <a class="btn btn-orange" href="#platforms">Start with your platform ↓</a>
+      <a class="btn btn-ghost" href="#offline">Weak signal &amp; offline</a>
+      <a class="btn btn-ghost" href="#bitchat">Bitchat mesh for rides</a>
+      <a class="btn btn-ghost" href="#upi">UPI payments · ₹2,000 limit</a>
+      <a class="btn btn-ghost" href="#projects">Browse the projects</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>5</b><span>Enatega front-end apps — customer, rider, store, web &amp; admin</span></div>
+      <div class="stat"><b>3</b><span>Platforms: Android · iOS · Web</span></div>
+      <div class="stat"><b>11</b><span>GitHub projects curated — incl. 4 UPI + Bitchat</span></div>
+      <div class="stat"><b>₹2,000</b><span>UPI fee-free limit per payment · 0% gateway fee</span></div>
+    </div>
+    <div class="hero-img"><img src="assets/hero.webp" alt="Illustration of a city split between food delivery on a scooter and a rideshare car pickup, connected by map routes"></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="chips" aria-label="Sections">
+    <a href="#platforms">Platform guides</a><a href="#enatega">Enatega core</a><a href="#architecture">Architecture</a><a href="#offline">Weak signal &amp; offline</a><a href="#bitchat">Bitchat mesh · Rideshare</a><a href="#upi">UPI payments · ₹2,000</a><a href="#direct-pay">Direct-pay model</a><a href="#projects">Projects</a><a href="#unified">Unified idea</a><a href="#roadmap">Build roadmap</a><a href="#stack">Tech stack</a>
+  </nav>
+
+  <!-- PLATFORMS -->
+  <section id="platforms">
+    <div class="sec-head"><div class="label">Choose your target</div><h2>Android, iOS, or Website — same backend, three front doors</h2><p>Enatega's apps are React Native + Expo, so Android and iOS share one codebase. The website and admin are separate React / Next.js apps talking to the same GraphQL API.</p></div>
+
+    <div class="tabs" role="tablist" aria-label="Platform">
+      <button class="tab" role="tab" aria-selected="true" data-platform="android">🤖 Android</button>
+      <button class="tab" role="tab" aria-selected="false" data-platform="ios">🍎 iOS</button>
+      <button class="tab" role="tab" aria-selected="false" data-platform="web">🌐 Website</button>
+    </div>
+
+    <div class="panel" id="platform-panel" aria-live="polite"></div>
+  </section>
+
+  <!-- ENATEGA -->
+  <section id="enatega">
+    <div class="sec-head"><div class="label">The foundation</div><h2>Enatega Multivendor — what's in the box</h2><p>A delivery management system for food, groceries, pharmacy, parcels and home services, with multiple vendors and multiple service regions. Repository: <a href="https://github.com/enatega/food-delivery-multivendor" target="_blank" rel="noopener">enatega/food-delivery-multivendor</a> (MIT-licensed frontend).</p></div>
+    <div class="grid">
+      <article class="card"><div class="icon">🛍️</div><h3>Customer App</h3><p>Browse restaurants &amp; stores, menus, cart, checkout, live order tracking, ratings. React Native + Expo.</p><span class="tag">enatega-multivendor-app</span></article>
+      <article class="card"><div class="icon">🛵</div><h3>Rider App</h3><p>Delivery riders accept jobs, navigate, update status and track earnings. This is the app you extend into a rideshare driver app.</p><span class="tag">enatega-multivendor-rider</span></article>
+      <article class="card"><div class="icon">🏪</div><h3>Store / Vendor App</h3><p>Restaurants and stores manage menus, opening hours, orders and payouts.</p><span class="tag">enatega-multivendor-store</span></article>
+      <article class="card"><div class="icon">💻</div><h3>Customer Web</h3><p>The ordering website — same catalog and checkout in the browser, built with React.</p><span class="tag">enatega-multivendor-web</span></article>
+      <article class="card"><div class="icon">📊</div><h3>Admin Dashboard</h3><p>Next.js dashboard for vendors, zones, commissions, riders, orders, coupons and analytics.</p><span class="tag">enatega-multivendor-admin</span></article>
+      <article class="card"><div class="icon">🔌</div><h3>API Server — licensed separately</h3><p>Node.js + Express + GraphQL + MongoDB, with Stripe, PayPal, Firebase and email wired in. Unlike the five apps above, this backend is proprietary and is not part of the open-source frontend.</p><span class="tag">enatega-multivendor-api · paid licence</span></article>
+    </div>
+    <div class="notice"><strong>⚠ The one thing to budget for</strong>Enatega's frontend source is fully open source, but its backend / API is proprietary and needs a paid licence from Enatega. Plan for that — or swap in your own GraphQL API (see the fully open alternatives below) before you commit.</div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section id="architecture">
+    <div class="sec-head"><div class="label">How it fits together</div><h2>One dispatch brain, every app on top</h2><p>Food orders and ride requests look different to users, but underneath they are the same problem: match a request to a nearby driver, track it live, and take payment.</p></div>
+    <div class="arch" aria-label="Architecture diagram">
+      <div class="arch-row">
+        <div class="arch-box"><b>Customer App</b><span>Android · iOS</span></div>
+        <div class="arch-box"><b>Rider / Driver App</b><span>Android · iOS</span></div>
+        <div class="arch-box"><b>Store App</b><span>Android · iOS</span></div>
+        <div class="arch-box"><b>Customer Web</b><span>Browser</span></div>
+        <div class="arch-box"><b>Admin</b><span>Next.js</span></div>
+      </div>
+      <div class="arch-mid">↓ &nbsp; GraphQL / REST &nbsp; ↓</div>
+      <div class="arch-core">Shared API — dispatch &amp; matching · live tracking · orders &amp; trips · payments · notifications</div>
+      <div class="arch-base">
+        <div class="arch-box"><b>MongoDB / PostgreSQL</b><span>Data</span></div>
+        <div class="arch-box"><b>Maps</b><span>Google Maps · Geoapify</span></div>
+        <div class="arch-box"><b>UPI · Stripe / PayPal</b><span>Payments — UPI for India</span></div>
+        <div class="arch-box"><b>Firebase</b><span>Push &amp; auth helpers</span></div>
+      </div>
+      <p style="margin:14px 0 0;color:#cfe6e1;font-size:.92rem">Transport is layered underneath: <strong style="color:#fff">internet first</strong> (GraphQL / WebSocket) → <strong style="color:#fff">offline queue</strong> when it fails → <strong style="color:#fff">Bitchat BLE mesh</strong> for small ride messages when there's no internet at all. See the two sections below.</p>
+    </div>
+  </section>
+
+  <!-- WEAK SIGNAL / OFFLINE -->
+  <section id="offline">
+    <div class="sec-head"><div class="label">Resilience · Weak signal &amp; offline</div><h2>When the signal drops, the app shouldn't lose the order</h2><p>Out of the box, Enatega, Openfront and the Uber clones assume you're online — a weak signal means a spinner, a timeout, or an order / ride request that fails halfway. None of them is offline-first by default. This is the layer you add so weak signal becomes a delay, not a loss.</p></div>
+
+    <div class="grid">
+      <article class="card"><div class="icon">📶</div><h3>1 · Detect it honestly</h3><p>Use <strong>@react-native-community/netinfo</strong> and check both <code>isConnected</code> <em>and</em> <code>isInternetReachable</code> — a phone can be on Wi-Fi with no usable internet behind it. Show an offline / weak-signal banner straight away instead of silently spinning. Never let the UI hang forever: time out requests at 10–15s, then offer Retry.</p><span class="tag">NetInfo · Banner · Timeout</span></article>
+      <article class="card"><div class="icon">🗂️</div><h3>2 · Queue it, don't drop it</h3><p>Write every order, ride request, status update and driver location ping to a <strong>local queue first</strong> (SQLite / MMKV / Apollo cache), update the UI from that local copy, and sync in the background. Cache menus, store lists, maps tiles where licensed, and the last-known GPS fix so the app still opens and is useful with no signal.</p><span class="tag">Local-first · Cache · Last-known GPS</span></article>
+      <article class="card"><div class="icon">🔁</div><h3>3 · Retry safely — no duplicates</h3><p>Retry with <strong>exponential backoff + jitter</strong> (e.g. 1s → 2s → 4s → 8s, capped) and flush the queue the moment NetInfo reports reconnect. Every order / trip gets a client-generated ID and an <strong>idempotency key</strong>, so a retry after a timeout returns the same order — it never creates a second one, and never charges twice.</p><span class="tag">Backoff + jitter · Idempotency key</span></article>
+    </div>
+
+    <div class="flow" aria-label="Offline handling flow">
+      <div><b>1 · Signal weakens</b><span>NetInfo fires, banner appears: “Weak connection — we'll keep trying.” Live tracking throttles from every few seconds to batched updates.</span></div>
+      <div><b>2 · Action saved locally</b><span>Order / ride request is written to the on-device queue with its ID, timestamp and payload, and shown to the user as “Queued” — not failed.</span></div>
+      <div><b>3 · Background retry</b><span>Sync engine retries with backoff. For rideshare, the driver app does the same with accept / arrived / location updates.</span></div>
+      <div><b>4 · Reconnect &amp; reconcile</b><span>Queue drains in order, server confirms each item, conflicts (e.g. a store closed while you were offline) are surfaced — not silently overwritten.</span></div>
+    </div>
+
+    <div class="upi-grid">
+      <div class="signal-demo">
+        <h3 style="margin-bottom:6px">Try it — what the user sees at each signal level</h3>
+        <p style="color:var(--muted);margin:0 0 14px;font-size:.93rem">Tap a signal state. This is the behaviour to build into both the food and rider / driver apps.</p>
+        <div class="signal-btns" role="group" aria-label="Simulate signal">
+          <button class="signal-btn" type="button" data-signal="strong" aria-pressed="true">📶 Strong</button>
+          <button class="signal-btn" type="button" data-signal="weak" aria-pressed="false">📶 Weak / flapping</button>
+          <button class="signal-btn" type="button" data-signal="offline" aria-pressed="false">🚫 Offline</button>
+        </div>
+        <div class="signal-screen" id="signal-screen" role="status" aria-live="polite"></div>
+        <div class="signal-queue" id="signal-queue"></div>
+      </div>
+      <div>
+        <div class="code"><span class="c">// Offline queue + safe retry — React Native pattern</span>
+import NetInfo from "@react-native-community/netinfo";
+
+// 1. Save locally first, with a stable ID
+await queue.add({
+  id: crypto.randomUUID(),       // idempotency key
+  type: "RIDE_REQUEST",          // or CREATE_ORDER
+  payload: { pickup, drop, fare }
+});
+
+// 2. Sync when NetInfo says we're really back
+NetInfo.addEventListener(state =&gt; {
+  if (state.isConnected &amp;&amp;
+      state.isInternetReachable !== false) {
+    flushQueue({ backoff: "exponential", jitter: true });
+  }
+});
+
+// 3. Server dedupes on `id` — a retry
+//    returns the same trip/order, never a duplicate</div>
+        <div class="copyrow"><span style="font-size:.88rem;color:var(--muted)">Same pattern for food orders, ride requests, and driver status updates.</span></div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:14px">
+      <article class="card"><h3>🍔 Food delivery — offline is forgiving</h3><p>Menus and cart work fully from cache. An order placed offline can queue and send when signal returns — the main risks are a store closing or an item selling out in the meantime, so re-validate price and availability on sync and tell the user if anything changed.</p></article>
+      <article class="card"><h3>🚕 Rideshare — offline is harder</h3><p>Dispatch and live tracking need a connection by nature. Fall back to <strong>last-known GPS</strong>, widen the location heartbeat, keep the current trip's details (driver, vehicle, pickup code) cached on both phones, and queue every trip event. If there's truly no data path, that's where the <a href="#bitchat">Bitchat mesh below</a> takes over for the small, critical messages.</p></article>
+      <article class="card"><h3>💳 Payments — never blind-retry</h3><p>A UPI payment that times out may still have succeeded. Don't just pay again: check status by <strong>UTR / transaction ref</strong> first, and only retry once it's confirmed failed. For tiny amounts, <strong>UPI Lite / Lite X</strong> is the designed exception — Lite X can do offline NFC payments for small values within its wallet limits — see the <a href="#upi">UPI section</a>.</p></article>
+    </div>
+
+    <div class="notice"><strong>⚠ What offline handling can't do</strong>Queuing doesn't create connectivity. A ride can't be dispatched to a driver the server has never heard from, and a payment can't settle without a bank path (UPI Lite X NFC aside). What it guarantees is narrower and worth having: nothing the user did is lost, nothing is duplicated, and everything syncs — in order — the moment a usable signal returns.</div>
+  </section>
+
+  <!-- BITCHAT BLUETOOTH MESH — RIDESHARE -->
+  <section id="bitchat">
+    <div class="sec-head"><div class="label">Rideshare · Alternative transmission</div><h2>Yes — rideshare can fall back to Bitchat's Bluetooth mesh when the network is down</h2><p>Different transmission, same ride — with limits. <strong>Bitchat</strong> is the open-source, peer-to-peer messaging app (created by Jack Dorsey) that sends encrypted messages over a <strong>Bluetooth Low Energy (BLE) mesh</strong> with no internet, no cell towers, no accounts and no central server. You don't plug a whole rideshare system into it — you reuse its transport idea (and protocol) for the small, critical ride messages when data is weak or gone.</p></div>
+
+    <div class="mesh-hero">
+      <h3>How Bitchat carries a message with no network at all</h3>
+      <p>Every phone running it is both a Bluetooth central and a peripheral. It discovers nearby peers automatically and relays packets hop by hop in a controlled flood — each phone is messenger <em>and</em> relay. Private messages are end-to-end encrypted with the Noise protocol, so relay phones carry ciphertext they can't read. When any phone in the mesh does have internet, Bitchat can bridge out via the Nostr protocol; when nobody does, it stores and forwards until a path appears.</p>
+      <div class="mesh-stats">
+        <div class="mesh-stat"><b>BLE mesh</b><span>Bluetooth Low Energy — no Wi-Fi, no mobile data</span></div>
+        <div class="mesh-stat"><b>Up to 7 hops</b><span>Message relays through up to 7 nearby devices (TTL 7)</span></div>
+        <div class="mesh-stat"><b>No server</b><span>No accounts, phone numbers or central infrastructure</span></div>
+        <div class="mesh-stat"><b>Store &amp; forward</b><span>Undelivered messages wait in an outbox and are carried onward</span></div>
+      </div>
+      <p style="margin-top:14px;font-size:.9rem">Source: <a href="https://github.com/permissionlesstech/bitchat" target="_blank" rel="noopener" style="color:#ffb703;font-weight:700">github.com/permissionlesstech/bitchat</a> (iOS / macOS, public domain) · <a href="https://github.com/permissionlesstech/bitchat-android" target="_blank" rel="noopener" style="color:#ffb703;font-weight:700">github.com/permissionlesstech/bitchat-android</a> (Android port, protocol-compatible) · <a href="https://github.com/permissionlesstech/bitchat/blob/main/WHITEPAPER.md" target="_blank" rel="noopener" style="color:#ffb703;font-weight:700">Protocol whitepaper</a></p>
+    </div>
+
+    <div class="flow" aria-label="How a ride request travels over the mesh">
+      <div><b>1 · Normal path fails</b><span>Rider requests a ride, but mobile data is down or unusable. The app keeps the request in its offline queue (above) and switches transport for this trip.</span></div>
+      <div><b>2 · Compact mesh packet</b><span>The request is shrunk to the essentials — trip ID, pickup geohash / coordinates, destination zone, pickup code — signed, encrypted, and broadcast over BLE. No photos, no map stream.</span></div>
+      <div><b>3 · Hop-by-hop relay</b><span>Nearby phones with your app (or a Bitchat-compatible node) relay the packet toward the driver or toward any phone that does have internet. Each hop is only as far as Bluetooth reaches.</span></div>
+      <div><b>4 · Driver accepts — same way back</b><span>The driver's accept, vehicle detail and “I've arrived” travel back over the mesh — or bridge via Nostr / your API the moment any node regains internet, which then syncs the trip to the server.</span></div>
+    </div>
+
+    <div class="mesh-viz">
+      <h3 style="margin-bottom:6px">See the hops — why density decides whether this works</h3>
+      <p style="color:var(--muted);margin:0;font-size:.93rem">BLE reaches only tens of metres per hop in real streets, and Bitchat caps relaying at 7 hops — so even a perfect chain covers a few hundred metres in a dense area, not kilometres. Drag through the hops: every node has to be a real, nearby phone with Bluetooth on.</p>
+      <div class="signal-btns" role="group" aria-label="Set hop count" style="margin-top:14px">
+        <button class="signal-btn mesh-hop-btn" type="button" data-hops="1" aria-pressed="false">1 hop</button>
+        <button class="signal-btn mesh-hop-btn" type="button" data-hops="3" aria-pressed="false">3 hops</button>
+        <button class="signal-btn mesh-hop-btn" type="button" data-hops="5" aria-pressed="false">5 hops</button>
+        <button class="signal-btn mesh-hop-btn" type="button" data-hops="7" aria-pressed="true">7 hops · max</button>
+      </div>
+      <div class="mesh-chain" id="mesh-chain" aria-label="Mesh relay chain"></div>
+      <div class="signal-screen" id="mesh-result" role="status" aria-live="polite"></div>
+    </div>
+
+    <div class="can-grid">
+      <article class="card">
+        <h3>✅ What the mesh can carry for a ride</h3>
+        <ul class="checklist">
+          <li><span><strong>Ride request</strong> — trip ID, pickup point, destination zone, offered fare.</span></li>
+          <li><span><strong>Driver accept / decline</strong> and driver + vehicle identifier.</span></li>
+          <li><span><strong>Status pings</strong> — “arriving”, “arrived”, “trip started / ended”, coarse location (geohash, not a live track).</span></li>
+          <li><span><strong>Pickup code &amp; short chat / SOS</strong> — the 4-digit match code and short text between rider and driver, end-to-end encrypted.</span></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>What it can't — keep these on internet / queue</h3>
+        <ul class="xlist">
+          <li><span><strong>Live map tracking</strong> — second-by-second GPS streaming is far too much data for BLE relay; send occasional coarse pings instead.</span></li>
+          <li><span><strong>Payments</strong> — UPI needs a bank / network path to settle. Collect fare later on reconnect, via UPI Lite X NFC, or in cash — never “pay over the mesh”.</span></li>
+          <li><span><strong>Photos, documents &amp; ID checks</strong> — too large and too slow to fragment across hops reliably.</span></li>
+          <li><span><strong>Guaranteed or instant delivery</strong> — if no chain of nearby phones exists, the message waits (store-and-forward). It is eventual, not real-time.</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="upi-grid">
+      <article class="card">
+        <h3>How you'd build it into this stack</h3>
+        <p>Enatega's rider app is your template for the driver app — add a <strong>transport layer</strong> underneath it with three modes and one queue:</p>
+        <ul class="checklist">
+          <li><span><strong>Mode A — Internet:</strong> GraphQL / WebSocket to your API, as today. Always preferred when reachable.</span></li>
+          <li><span><strong>Mode B — Offline queue:</strong> no path at all — save, show “Queued”, retry with backoff (section above).</span></li>
+          <li><span><strong>Mode C — BLE mesh:</strong> implement a Bitchat-compatible BLE transport (study its binary packet format, TTL and Noise sessions from the repos above) using a React Native BLE library such as <code>react-native-ble-plx</code>, or run a native Kotlin / Swift mesh service alongside the RN app. Both rider and driver apps must run it, and relaying only works if other nearby phones run it too.</span></li>
+          <li><span><strong>Bridge node:</strong> any participant whose internet returns forwards queued mesh trips to your API (Bitchat's own design bridges separate meshes the same way, via Nostr) — the server then reconciles by trip ID, exactly like the offline queue.</span></li>
+        </ul>
+        <span class="tag">React Native + native BLE service · Android + iOS</span>
+      </article>
+      <div>
+        <div class="code"><span class="c">// One queue, three transports — pick per attempt</span>
+async function dispatch(trip) {
+  if (await internetReachable()) {
+    return api.send(trip);            // A: internet
+  }
+  if (await mesh.hasRouteToDriver(trip.driverId)) {
+    return mesh.send(compact(trip));  // C: BLE mesh
+    // { id, pickupGeohash, zone,
+    //   pickupCode, sig } — keep it tiny
+  }
+  return queue.add(trip);             // B: store &amp; retry
+}</div>
+        <div class="notice" style="margin-top:12px"><strong>Permissions &amp; platform reality</strong>Android needs Bluetooth + Location permission for BLE scanning, and a foreground service to relay in the background. iOS restricts background BLE heavily, so mesh relaying is most reliable while the app is open or recently used. Both drain battery — throttle scanning when no trip is active.</div>
+      </div>
+    </div>
+
+    <div class="notice"><strong>⚠ Honest limits — read before you promise this feature</strong>
+      Bitchat is a <strong>messaging app and protocol, not a rideshare dispatch system</strong> — there is no official “Bitchat for rides” plug-in; you're building a compatible transport and reusing its design, which is real engineering, not a config switch. It works best where phones are dense — a busy city centre, station, campus, festival, or a network outage in a crowded area — and may not reach anyone in a sparse or rural area. Verify the driver cryptographically (signed packets + the pickup code), never trust an unsigned mesh accept. Keep internet dispatch and the offline queue as the primary system; the mesh is the fallback that keeps a ride alive when both phones have lost the network but are still near other people.
+    </div>
+  </section>
+
+  <!-- UPI PAYMENTS -->
+  <section id="upi">
+    <div class="sec-head"><div class="label">India payments · UPI</div><h2>Open-source UPI payments — 0% fee, with a ₹2,000 limit</h2><p>Yes, you can add UPI without Razorpay, Cashfree or Stripe. Open-source gateways and libraries use the standard <strong>UPI intent + dynamic QR</strong> (<code>upi://pay</code>) so money goes straight from the customer's UPI app to your own UPI ID / VPA — no aggregator holds it and no gateway commission is cut. That covers most food orders and short rides in India, which are usually under ₹2,000.</p></div>
+
+    <div class="upi-hero">
+      <div class="upi-big">₹2,000 <small>fee-free limit per payment</small></div>
+      <p style="margin-top:10px">Up to ₹2,000, UPI is protected as fee-free by law — banks and payment providers cannot charge for it. Above ₹2,000 the picture changes, so plan your checkout around this number.</p>
+    </div>
+
+    <div class="upi-grid">
+      <article class="card">
+        <h3>✅ Up to ₹2,000 — free</h3>
+        <p>Finance Ministry notification (14 Sep 2026) keeps UPI payments up to ₹2,000 charge-free. Person-to-person (P2P) UPI stays free at any amount. For a typical ₹250–₹800 food order or ₹150–₹600 ride, open-source UPI costs you ₹0 in gateway fees.</p>
+        <span class="tag">Best for: most orders &amp; rides</span>
+      </article>
+      <article class="card">
+        <h3>Above ₹2,000 — merchant may pay</h3>
+        <p>Under the NPCI framework, person-to-merchant payments <strong>above ₹2,000 to large merchants attract 0.4% MDR, capped at ₹300</strong> — charged to the merchant, never the customer. Rollout was deferred from 15 Oct 2026 to after Diwali, on a date NPCI is still to notify. Direct UPI itself normally allows up to ₹1 lakh per transaction (your bank / app may set a lower limit) — ₹2,000 is the <em>fee-free</em> limit, not a hard payment cap.</p>
+        <span class="tag">0.4% above ₹2,000 · cap ₹300</span>
+      </article>
+    </div>
+
+    <div class="flow" aria-label="How UPI checkout works in Enatega">
+      <div><b>1 · Order / ride total</b><span>Enatega calculates the total and creates a unique transaction ref for that order or trip.</span></div>
+      <div><b>2 · Dynamic QR + intent</b><span>A library like <strong>upiqr</strong> builds the NPCI QR and <code>upi://pay?pa=your@upi&amp;am=…</code> link with amount locked in.</span></div>
+      <div><b>3 · Customer pays in UPI app</b><span>Android: intent opens GPay / PhonePe / Paytm / BHIM. iOS &amp; Web: show the QR to scan — UPI intent does not work the same on iOS.</span></div>
+      <div><b>4 · Gateway confirms</b><span>Mohur / YouPI-PG / UPI Gateway watch your bank's SMS or Gmail credit alert and mark the order paid. UPI itself sends no webhook.</span></div>
+    </div>
+
+    <div class="upi-grid">
+      <div class="upi-check">
+        <label for="upi-amount">Check an amount — is it inside the ₹2,000 free limit?</label>
+        <div class="upi-inputrow">
+          <input id="upi-amount" type="number" min="1" step="1" value="650" inputmode="numeric" aria-describedby="upi-result">
+          <button class="btn btn-teal" id="upi-check-btn" type="button">Check</button>
+        </div>
+        <div class="upi-result" id="upi-result" role="status" aria-live="polite"></div>
+        <p style="color:var(--muted);font-size:.88rem;margin:12px 0 0">Try ₹650 (a food order), ₹1,800 (a large order) and ₹3,500 (a long ride / group order) to see the difference.</p>
+      </div>
+      <div>
+        <div class="code">// Generate a dynamic UPI QR + intent with upiqr
+import { upiqrSync } from "upiqr";
+
+const { qr, intent } = upiqrSync({
+  payeeVPA: "yourstore@okhdfcbank",
+  payeeName: "Your Store / Fleet",
+  amount: 650,          // keep ≤ 2000 for fee-free
+  transactionRef: "ORDER_1024",
+  transactionNote: "Food order #1024"
+});
+// Android: open `intent`  ·  iOS / Web: show `qr`
+// Then confirm via Mohur / YouPI-PG bank alert</div>
+        <div class="copyrow"><a class="btn btn-outline" href="https://npm.io/package/upiqr" target="_blank" rel="noopener">upiqr on npm ↗</a></div>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:14px">
+      <article class="card"><div class="icon">🇮🇳</div><h3>Mohur — self-hosted gateway</h3><p>MIT, Next.js + SQLite. Customers pay your own UPI ID; Mohur reads the bank's Gmail / SMS alert and confirms in seconds. 0% fees, ₹1–₹1,00,000 per payment in its docs. Needs a long-lived VPS (not Vercel serverless).</p><span class="tag">github.com/ashusoni-eng/mohur</span></article>
+      <article class="card"><div class="icon">🧪</div><h3>YouPI-PG — experimental gateway</h3><p>Self-hosted Node.js gateway with dynamic QR, JS checkout and WhatsApp OTP, 0% platform fee. Its own README labels it <strong>experimental / research only</strong> — not NPCI- or bank-certified — and suggests ≤20 payment attempts/day per account for testing.</p><span class="tag">github.com/youpi-pg/YouPI-PG</span></article>
+      <article class="card"><div class="icon">🔗</div><h3>UPI Gateway + AuraPay</h3><p><strong>UPI Gateway</strong> (Laravel 12, MIT) is multi-merchant with dynamic QR, auto-verification and signed webhooks. <strong>AuraPay</strong> is a Node P2P gateway with dynamic QR and bank-alert verification, also 0% fee. Better if you want webhooks into Enatega's API.</p><span class="tag">Laravel · Node · Webhooks</span></article>
+    </div>
+
+    <div class="notice"><strong>⚠ Read this before you go live with open-source UPI</strong>
+      1) <strong>No NPCI webhook:</strong> confirmation depends on bank SMS / email alerts, so keep a manual / UTR fallback and don't auto-cancel too fast. &nbsp;2) <strong>Collect only for yourself:</strong> collecting money on behalf of many other merchants / drivers can need an RBI Payment Aggregator licence — for a multivendor marketplace, either use the <a href="#direct-pay">direct-pay model</a> (each customer pays the vendor's own VPA, and the vendor pays you a separate service fee) or use a licensed gateway for pooled / split payments. &nbsp;3) <strong>Saved-image QR is capped:</strong> a QR shared as an image (“QR share &amp; pay”) is capped at ₹2,000 — generate a fresh dynamic QR per order instead. &nbsp;4) Keep Stripe / PayPal / a licensed Indian gateway as fallback for cards, international users, and orders well above ₹2,000.
+      <div style="margin-top:10px;font-size:.88rem">Sources on the ₹2,000 rule: <a href="https://www.theweek.in/news/biz-tech/2026/09/15/upi-payments-above-rs-2000-may-be-charged-fees-which-merchants-will-new-mdr-affect.html" target="_blank" rel="noopener">The Week — UPI above ₹2,000 MDR explainer</a> · <a href="https://timesofindia.indiatimes.com/business/india-business/upi-mdr-is-coming-can-a-rs-6000-bill-be-split-into-three-rs-2000-payments-to-avoid-charges-for-now-npci-has-no-daily-cap/articleshow/134356384.cms" target="_blank" rel="noopener">Times of India — 0.4% MDR, cap ₹300</a></div>
+    </div>
+  </section>
+
+  <!-- DIRECT-PAY MARKETPLACE MODEL -->
+  <section id="direct-pay">
+    <div class="sec-head"><div class="label">Payment flow · Marketplace model</div><h2>Direct-pay: customer pays the vendor, vendor pays you for the service</h2><p>Can you avoid the Payment Aggregator licence by splitting the two payments apart? In principle, yes — not as a bypass, but as a different model. You stop being the party who collects the order money at all, and become a marketplace / technology provider the vendor pays for a service.</p></div>
+
+    <div class="flow" aria-label="How the direct-pay marketplace model works">
+      <div><b>1 · Customer → Vendor</b><span>The customer pays for the food or ride. That payment is between the customer and the vendor — you are not a party to it.</span></div>
+      <div><b>2 · Vendor's own UPI ID / QR</b><span>Checkout shows the <strong>vendor's own VPA / QR</strong> — generated per order with that vendor as payee, not your platform VPA.</span></div>
+      <div><b>3 · Money never touches you</b><span>Funds go straight from the customer's bank to the vendor's bank. No pooling, no escrow by you, no split by you — not even briefly.</span></div>
+      <div><b>4 · Vendor → You, separately</b><span>The vendor pays you separately for your service — a SaaS subscription, listing fee, or delivery-service fee — invoiced by you and paid from the vendor's own money.</span></div>
+    </div>
+
+    <div class="upi-grid">
+      <article class="card">
+        <h3>What keeps it outside the PA licence</h3>
+        <p>RBI's test is the money flow, not what you call yourself. A marketplace is not itself a Payment Aggregator as long as it does not collect and settle funds on its own account. This model stays outside when all of these hold:</p>
+        <ul class="checklist">
+          <li><span><strong>Vendor is the payee:</strong> the UPI ID / QR at checkout belongs to the restaurant, store or driver — never to the platform.</span></li>
+          <li><span><strong>No touch, no hold:</strong> order money never lands in your bank account, wallet or escrow — not even for a moment on its way to the vendor.</span></li>
+          <li><span><strong>Two separate contracts:</strong> the vendor invoices the customer for the order; you invoice the vendor for the SaaS / listing service. Your fee is not taken out of the customer's payment.</span></li>
+          <li><span><strong>Vendor controls refunds:</strong> if an order is cancelled, the vendor refunds the customer directly from the vendor's own account.</span></li>
+          <li><span><strong>You sell software, not settlement:</strong> your product is the app, listing, dispatch and tools — the vendor pays for that service whether or not any single order happens.</span></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>What breaks it — and makes you an aggregator</h3>
+        <p>Do any one of these and, in substance, you are collecting and settling money for others — the activity the RBI Payment Aggregator licence (under the Payment and Settlement Systems Act and the Master Direction on Payment Aggregators) exists to regulate:</p>
+        <ul class="xlist">
+          <li><span><strong>Deducting commission</strong> from the customer's payment before the vendor receives the rest.</span></li>
+          <li><span><strong>Holding the money</strong> — pooling payments in your account, or keeping them pending delivery / trip completion and releasing them later.</span></li>
+          <li><span><strong>Handling refunds from collected funds</strong> — refunding the customer out of money you collected, instead of the vendor refunding directly.</span></li>
+          <li><span><strong>Splitting a payment yourself</strong> — taking one customer payment and dividing it between vendor, rider and platform.</span></li>
+          <li><span><strong>Relabelling the same flow</strong> — calling a deduction a “service fee” while the money still passes through you. RBI looks at substance, not labels.</span></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="route-box">
+      <h3>Want automatic commission instead? Use a licensed PA's split product</h3>
+      <p>If taking your cut automatically from each order matters more than staying licence-free, don't build the split yourself — let a licensed Payment Aggregator do it. With a product like <strong>Razorpay Route</strong> (Cashfree and other licensed PAs offer equivalents), the customer pays once, the PA holds the money in <strong>its</strong> escrow account, and it settles the vendor's share to the vendor and your commission to you.</p>
+      <p>Your platform never holds seller funds, so you get automatic commission, split payouts and PA-handled refunds without becoming a PA yourself — in exchange for the PA's fees and onboarding / KYC for each vendor.</p>
+    </div>
+
+    <div class="notice"><strong>⚠ General information, not legal advice</strong>
+      This section describes the direct-pay model in general terms, based on how RBI defines payment aggregation. Whether your exact flow stays outside the licence depends on the details — contracts, invoices, who is named as payee, and what happens on refunds and cancellations. Before launch, get a lawyer / CA to check your exact flow end to end.
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="sec-head"><div class="label">Curated from GitHub</div><h2>Projects to build from</h2><p>Filter by what you're building. Every link goes straight to the real repository or its official docs.</p></div>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button class="filter" data-filter="all" aria-pressed="true">All projects</button>
+      <button class="filter" data-filter="food" aria-pressed="false">🍔 Food delivery</button>
+      <button class="filter" data-filter="ride" aria-pressed="false">🚕 Rideshare</button>
+      <button class="filter" data-filter="upi" aria-pressed="false">🇮🇳 UPI payments · ₹2,000</button>
+    </div>
+    <div class="proj" id="proj-grid">
+      <article class="proj-card" data-cat="food"><h3>Enatega Multivendor</h3><div class="repo">github.com/enatega/food-delivery-multivendor</div><p>The anchor project. Complete multivendor delivery system — customer, rider and store apps plus web and admin. Best starting point for the food side, and its rider app is your template for a driver app.</p><div class="meta"><span class="badge-food">Food</span><span>React Native · Expo</span><span>GraphQL · Node · MongoDB</span><span>Android · iOS · Web</span></div><a class="btn btn-teal" href="https://github.com/enatega/food-delivery-multivendor" target="_blank" rel="noopener">Open on GitHub ↗</a></article>
+
+      <article class="proj-card" data-cat="ride"><h3>Openfront Rideshare</h3><div class="repo">openshiporg/openfront-rideshare · docs.openship.org</div><p>A self-hostable, open-source Uber alternative for independent drivers and fleets — ride booking, dispatch, trip lifecycle, safety, support and payments. Web-first, so it covers your website and admin for rides.</p><div class="meta"><span class="badge-ride">Rideshare</span><span>Next.js 16 · React 19</span><span>Keystone 6 · PostgreSQL · Prisma</span><span>Web</span></div><a class="btn btn-teal" href="https://docs.openship.org/docs/openfront/rideshare" target="_blank" rel="noopener">Read the docs ↗</a></article>
+
+      <article class="proj-card" data-cat="ride"><h3>Bitchat — Bluetooth Mesh Transport</h3><div class="repo">github.com/permissionlesstech/bitchat</div><p>Not a rideshare app — the offline transport you borrow for one. Open-source BLE mesh messaging (plus its Android port): encrypted, serverless, multi-hop relay up to 7 hops with store-and-forward, bridging via Nostr when internet returns. Use its protocol design as the fallback channel for ride requests, accepts and pickup codes when mobile data is down — see the <a href="#bitchat">Bitchat mesh section</a>.</p><div class="meta"><span class="badge-ride">Rideshare · Mesh fallback</span><span>Swift · Kotlin</span><span>BLE Mesh · Noise · Nostr</span><span>Android · iOS · macOS</span></div><a class="btn btn-teal" href="https://github.com/permissionlesstech/bitchat" target="_blank" rel="noopener">Open on GitHub ↗</a></article>
+
+      <article class="proj-card" data-cat="ride"><h3>LibreTaxi</h3><div class="repo">github.com/ro31337/libretaxi</div><p>Open-source Uber proof-of-concept that runs through Telegram — passengers and drivers connect directly, negotiate the price, and pay cash. No registration layer, 20+ languages, tiny footprint for smaller towns and rural areas.</p><div class="meta"><span class="badge-ride">Rideshare</span><span>Node.js · Firebase · Redis</span><span>Telegram bot</span><span>Android · iOS · Web (via Telegram)</span></div><a class="btn btn-teal" href="https://github.com/ro31337/libretaxi" target="_blank" rel="noopener">Open on GitHub ↗</a></article>
+
+      <article class="proj-card" data-cat="ride"><h3>Uber Clone — qbentil</h3><div class="repo">github.com/qbentil/uber-clone</div><p>A learning-friendly React Native Uber clone with live map directions, Google Places autocomplete and fare estimates from the Distance Matrix API. Good reference for the passenger-side ride-booking flow.</p><div class="meta"><span class="badge-ride">Rideshare</span><span>React Native · Redux</span><span>Google Maps APIs</span><span>Android · iOS</span></div><a class="btn btn-teal" href="https://github.com/qbentil/uber-clone" target="_blank" rel="noopener">Open on GitHub ↗</a></article>
+
+      <article class="proj-card" data-cat="ride"><h3>Uber Clone — React Native + Maps</h3><div class="repo">github.com/muddasir03/Uber-Clone-ReactNative</div><p>Another React Native take on ride booking and tracking with Tailwind styling and Google Maps location services — useful for comparing navigation and UI approaches before you pick one.</p><div class="meta"><span class="badge-ride">Rideshare</span><span>React Native · Tailwind</span><span>Google Maps</span><span>Android · iOS</span></div><a class="btn btn-teal" href="https://github.com/muddasir03/Uber-Clone-ReactNative" target="_blank" rel="noopener">Open on GitHub ↗</a></article>
+
+      <article class="proj-card" data-cat="upi"><h3>Mohur — Open-source UPI Gateway</h3><div class="repo">github.com/ashusoni-eng/mohur</div><p>Self-hosted, MIT-licensed UPI gateway with 0% fees. Customers pay straight to your own UPI ID; Mohur confirms from your bank's Gmail or SMS alert in seconds. Best pick here for adding UPI to Enatega without a commercial gateway — keep most payments ≤ ₹2,000 to stay in the fee-free band.</p><div class="meta"><span class="badge-upi">UPI · ₹2,000 free</span><span>Next.js · TypeScript · SQLite</span><span>Self-hosted · MIT</span><span>Web · Android helper</span></div><a class="btn btn-teal" href="https://github.com/ashusoni-eng/mohur" target="_blank" rel="noopener">Open on GitHub ↗</a></article>
+
+      <article class="proj-card" data-cat="upi"><h3>YouPI-PG — Self-hosted UPI Gateway</h3><div class="repo">github.com/youpi-pg/YouPI-PG</div><p>Node.js UPI + COD gateway with dynamic QR, universal JS checkout, WhatsApp OTP and automated verification via bank SMS / Gmail. 0% platform fee, but labelled experimental / research only by its maintainers — test thoroughly before live use.</p><div class="meta"><span class="badge-upi">UPI · ₹2,000 free</span><span>Node.js · SQLite</span><span>Dynamic QR · Webhooks</span><span>Web · Mobile web</span></div><a class="btn btn-teal" href="https://github.com/youpi-pg/YouPI-PG" target="_blank" rel="noopener">Open on GitHub ↗</a></article>
+
+      <article class="proj-card" data-cat="upi"><h3>UPI Gateway — Laravel</h3><div class="repo">github.com/mynkdev-21/upi-gateway</div><p>Multi-merchant, self-hosted UPI gateway on Laravel 12 (MIT): dynamic QR codes, payment verification, account rotation and signed webhooks. A good fit if your Enatega backend is PHP / Laravel or you need a separate payments service per vendor.</p><div class="meta"><span class="badge-upi">UPI · ₹2,000 free</span><span>Laravel 12 · PHP 8.2 · MySQL</span><span>Multi-merchant</span><span>Web</span></div><a class="btn btn-teal" href="https://github.com/mynkdev-21/upi-gateway" target="_blank" rel="noopener">Open on GitHub ↗</a></article>
+
+      <article class="proj-card" data-cat="upi"><h3>AuraPay — Automated UPI Gateway</h3><div class="repo">github.com/monu564100/automated-payment-gateway</div><p>Open-source, 0%-fee P2P UPI gateway with dynamic QR generation and sub-second bank-alert auto-verification. Customers pay directly to your PhonePe / Paytm / GPay / BHIM handle — no gateway holds the money.</p><div class="meta"><span class="badge-upi">UPI · ₹2,000 free</span><span>Node.js</span><span>Dynamic QR · Auto-verify</span><span>Web</span></div><a class="btn btn-teal" href="https://github.com/monu564100/automated-payment-gateway" target="_blank" rel="noopener">Open on GitHub ↗</a></article>
+
+      <article class="proj-card" data-cat="food"><h3>FoodOrdering App — Supabase</h3><div class="repo">github.com/VijayMakkad/FoodOrdering-App</div><p>A compact full-stack alternative: React Native + TypeScript + Expo in front, Supabase (PostgreSQL) as the backend. Fully open stack — a good pattern if you want to replace Enatega's licensed API with your own.</p><div class="meta"><span class="badge-food">Food</span><span>React Native · TypeScript</span><span>Supabase · PostgreSQL</span><span>Android · iOS</span></div><a class="btn btn-teal" href="https://github.com/VijayMakkad/FoodOrdering-App" target="_blank" rel="noopener">Open on GitHub ↗</a></article>
+    </div>
+    <p id="no-results" style="display:none;color:var(--muted);margin-top:12px">No projects in this filter.</p>
+  </section>
+
+  <!-- UNIFIED -->
+  <section id="unified">
+    <div class="split">
+      <div>
+        <div class="label">The combined product</div>
+        <h2 style="font-size:clamp(1.6rem,3.5vw,2.3rem);margin-bottom:10px">Why combine them? One fleet, two incomes.</h2>
+        <p style="color:var(--muted)">A rider who delivers lunch at 1pm can take passengers at 3pm. Enatega already gives you the hard parts — accounts, zones, live tracking, payments, an admin — so the rideshare layer is mostly new screens on shared plumbing:</p>
+        <ul class="checklist">
+          <li><span><strong>Shared driver pool</strong> — one Rider App, toggled between “Deliveries” and “Rides” modes.</span></li>
+          <li><span><strong>Shared dispatch</strong> — the same nearest-driver matching for a parcel, a meal, or a person.</span></li>
+          <li><span><strong>Shared payments &amp; wallet</strong> — UPI (≤ ₹2,000 fee-free) for India plus Stripe / PayPal checkout and driver payouts work for both food and rides.</span></li>
+          <li><span><strong>Shared resilience layer</strong> — one offline queue, NetInfo detection and idempotent sync for orders and trips, plus a <a href="#bitchat">Bitchat BLE mesh fallback</a> for ride messages when there's no network at all.</span></li>
+          <li><span><strong>Shared trust layer</strong> — ratings, trip/order history and support in one admin dashboard.</span></li>
+        </ul>
+      </div>
+      <img src="assets/apps.webp" alt="Illustration of three phones showing food ordering, delivery tracking and ride booking apps in front of a dashboard map">
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap">
+    <div class="sec-head"><div class="label">Build roadmap</div><h2>A sensible order to build in</h2></div>
+    <ol class="roadmap">
+      <li><b>Fork &amp; run Enatega locally</b><span>Clone the repo, install Node 20, and run the customer app, rider app, admin and web one by one. Note: the mobile apps use native modules like react-native-maps, so you'll need a custom Expo dev build — not just Expo Go.</span></li>
+      <li><b>Decide the backend</b><span>Licence Enatega's API for speed, or build your own GraphQL API (Node + MongoDB, or Supabase / PostgreSQL like the projects above). Everything else depends on this choice.</span></li>
+      <li><b>Brand &amp; configure</b><span>App name, colours, logo, currency, language, delivery zones, commission and payment keys (Stripe / PayPal, Google Maps).</span></li>
+      <li><b>Add UPI for India (₹2,000 fee-free)</b><span>Set your merchant VPA, generate a dynamic QR + intent per order with upiqr, and self-host Mohur (or UPI Gateway / YouPI-PG) to auto-confirm from bank alerts. Design checkout so most baskets stay ≤ ₹2,000; route larger or card payments to a licensed gateway.</span></li>
+      <li><b>Add the rideshare layer</b><span>Model a “trip” next to an “order”, reuse dispatch and tracking, and take the booking flow and fleet ideas from Openfront Rideshare and the Uber clones. Reuse the same UPI checkout for ride fares.</span></li>
+      <li><b>Add weak-signal &amp; offline handling</b><span>Add NetInfo detection (isConnected + isInternetReachable), an offline banner, cached menus / last-known GPS, and a local queue for orders, ride requests and driver updates — with exponential backoff + jitter, idempotency keys, 10–15s timeouts, and status checks (by UTR / ref) before ever retrying a payment.</span></li>
+      <li><b>Add the Bitchat mesh fallback for rides</b><span>Build a Bitchat-compatible BLE transport under the driver / rider apps for compact, signed ride packets — request, accept, arrived, pickup code — with up to 7-hop relay and store-and-forward. Keep internet dispatch primary; any node that regains internet bridges queued trips back to your API. Test with real devices in a dense area — BLE can't be meaningfully emulated.</span></li>
+      <li><b>Ship mobile with EAS</b><span>Use Expo EAS Build &amp; Submit for Play Store and App Store releases from the same codebase; keep one release channel per platform.</span></li>
+      <li><b>Deploy the web</b><span>Host the customer web and Next.js admin on Vercel, Railway or any Node host, with PostgreSQL / MongoDB and object storage attached.</span></li>
+    </ol>
+  </section>
+
+  <!-- STACK -->
+  <section id="stack">
+    <div class="sec-head"><div class="label">Reference</div><h2>Tech stack at a glance</h2></div>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Layer</th><th>Enatega (food)</th><th>Openfront Rideshare (rides)</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Layer"><strong>Mobile</strong></td><td data-l="Enatega">React Native, Expo, Apollo GraphQL, Sentry, Amplitude</td><td data-l="Rideshare">Web-first (Next.js); pair with a React Native clone for native apps</td></tr>
+        <tr><td data-l="Layer"><strong>Web / Admin</strong></td><td data-l="Enatega">React / Next.js, GraphQL, Bootstrap, Firebase</td><td data-l="Rideshare">Next.js 16, React 19, Keystone 6</td></tr>
+        <tr><td data-l="Layer"><strong>API</strong></td><td data-l="Enatega">Node.js, Express, Express GraphQL, Mongoose</td><td data-l="Rideshare">Keystone 6 GraphQL API, Prisma</td></tr>
+        <tr><td data-l="Layer"><strong>Database</strong></td><td data-l="Enatega">MongoDB</td><td data-l="Rideshare">PostgreSQL</td></tr>
+        <tr><td data-l="Layer"><strong>Payments</strong></td><td data-l="Enatega">Stripe, PayPal + UPI for India (see below)</td><td data-l="Rideshare">Provider configured by the operator; reuse the same UPI checkout</td></tr>
+        <tr><td data-l="Layer"><strong>UPI (India)</strong></td><td data-l="Enatega">Open-source: Mohur / YouPI-PG / UPI Gateway + upiqr library — 0% gateway fee, fee-free up to ₹2,000 per payment; 0.4% MDR (cap ₹300, merchant-paid) may apply above ₹2,000 for large merchants</td><td data-l="Rideshare">Same UPI flow for fares — Android intent, QR on iOS / Web, confirmation via bank alert, no NPCI webhook</td></tr>
+        <tr><td data-l="Layer"><strong>Connectivity</strong></td><td data-l="Enatega">Online by default — add NetInfo detection, local queue (SQLite / MMKV / Apollo cache), backoff + idempotency keys for offline-first behaviour</td><td data-l="Rideshare">Same queue for trips, plus last-known GPS fallback and throttled location heartbeats on weak signal</td></tr>
+        <tr><td data-l="Layer"><strong>Mesh fallback</strong></td><td data-l="Enatega">Not applicable — food orders queue and sync on reconnect</td><td data-l="Rideshare">Bitchat-compatible BLE mesh (react-native-ble-plx or native Kotlin / Swift service): compact signed packets, up to 7 hops, Noise encryption, store-and-forward, Nostr / API bridge on reconnect</td></tr>
+        <tr><td data-l="Layer"><strong>Licence note</strong></td><td data-l="Enatega">Frontend open source (MIT); API / backend proprietary, paid licence</td><td data-l="Rideshare">Open source and self-hostable · Bitchat iOS/macOS is public domain (Unlicense), Android port GPL-3.0</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <footer>
+    <p><strong>Sources &amp; next step:</strong> Start at <a href="https://github.com/enatega/food-delivery-multivendor" target="_blank" rel="noopener">Enatega on GitHub</a>, check rideshare patterns in <a href="https://docs.openship.org/docs/openfront/rideshare" target="_blank" rel="noopener">Openfront Rideshare docs</a> and <a href="https://github.com/ro31337/libretaxi" target="_blank" rel="noopener">LibreTaxi</a>. For UPI, start with <a href="https://github.com/ashusoni-eng/mohur" target="_blank" rel="noopener">Mohur</a> and <a href="https://github.com/youpi-pg/YouPI-PG" target="_blank" rel="noopener">YouPI-PG</a> — both open source, 0% gateway fee, built around the ₹2,000 fee-free limit. For the offline mesh fallback, study <a href="https://github.com/permissionlesstech/bitchat" target="_blank" rel="noopener">Bitchat</a> and its <a href="https://github.com/permissionlesstech/bitchat-android" target="_blank" rel="noopener">Android port</a>. This page is a planning hub — the apps themselves are built from those repositories with Android Studio, Xcode and Expo EAS.</p>
+    <p>Can you access GitHub? Yes — every project above links directly to its live GitHub repository.</p>
+  </footer>
+</div>
+
+<script>
+var PLATFORMS = {
+  android: {
+    title: "Android development",
+    intro: "Enatega's customer, rider and store apps are one React Native (Expo) codebase. For Android you build and test with Android Studio's emulator or a real phone, then ship an AAB to Google Play via EAS.",
+    points: ["Node.js 20 + Expo — one codebase also produces the iOS app", "Android Studio for the emulator, SDK and signing keystore", "Custom dev build required: react-native-maps and other native modules don't run in plain Expo Go", "EAS Build produces the .aab for Play Console; EAS Submit uploads it", "Google Maps API key (Maps SDK for Android + Places + Directions) goes in your env config"],
+    code: "# Clone Enatega\n git clone https://github.com/enatega/food-delivery-multivendor.git\n cd food-delivery-multivendor/enatega-multivendor-app\n\n # Install & run a dev build on Android\n npm install\n npx expo run:android",
+    label: "Copy Android commands"
+  },
+  ios: {
+    title: "iOS development",
+    intro: "The same Expo codebase builds for iOS. You need a Mac with Xcode for the simulator and local builds, an Apple Developer account ($99/yr) for TestFlight and the App Store, and EAS if you want cloud builds.",
+    points: ["Xcode + iOS Simulator for local testing; a real iPhone for maps, push and location checks", "Apple Developer account for signing, TestFlight and App Store release", "Use Apple Maps or Google Maps on iOS — Enatega uses react-native-maps, which supports both", "EAS Build & Submit handles certificates and provisioning profiles for you", "Location and background-tracking permissions need clear usage strings in Info.plist for App Review"],
+    code: "# Same repo, iOS target\n cd enatega-multivendor-app\n npm install\n\n # Run on iOS simulator (Mac + Xcode)\n npx expo run:ios\n\n # Cloud build + TestFlight via EAS\n eas build --platform ios\n eas submit --platform ios",
+    label: "Copy iOS commands"
+  },
+  web: {
+    title: "Website development",
+    intro: "Two web apps ship with Enatega: the customer ordering website (React) and the admin dashboard (Next.js). Openfront Rideshare shows the same pattern for rides — a Next.js storefront plus a dashboard on one backend.",
+    points: ["Customer Web: React ordering site — catalog, cart, checkout, order tracking in the browser", "Admin Dashboard: Next.js — vendors, zones, riders/drivers, orders, trips, commissions", "Both talk to the same GraphQL API as the mobile apps — no duplicate business logic", "Deploy to Vercel, Railway or any Node host; attach MongoDB / PostgreSQL", "Make it installable: add PWA basics so the web app feels native on phones"],
+    code: "# Admin dashboard (Next.js)\n cd enatega-multivendor-admin\n npm install\n npm run dev        # http://localhost:3000\n\n # Customer web\n cd ../enatega-multivendor-web\n npm install\n npm start",
+    label: "Copy Web commands"
+  }
+};
+
+var panel = document.getElementById('platform-panel');
+function renderPlatform(key){
+  var p = PLATFORMS[key];
+  var lis = p.points.map(function(pt){ return '<li><span>'+pt+'</span></li>'; }).join('');
+  panel.innerHTML = '<div class="panel-grid"><div><h3>'+p.title+'</h3><p>'+p.intro+'</p><ul class="checklist">'+lis+'</ul></div><div><div class="code">'+p.code.replace(/\n/g,'<br>')+'</div><div class="copyrow"><button class="copybtn" id="copy-btn">'+p.label+'</button><span class="copied" id="copy-msg" role="status"></span></div></div></div>';
+  document.getElementById('copy-btn').addEventListener('click', function(){
+    var msg = document.getElementById('copy-msg');
+    function done(){ msg.textContent = 'Copied ✓'; setTimeout(function(){msg.textContent='';},2000); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(p.code.replace(/<br>/g,'\n')).then(done).catch(done);
+    } else { done(); }
+  });
+}
+document.querySelectorAll('.tab').forEach(function(tab){
+  tab.addEventListener('click', function(){
+    document.querySelectorAll('.tab').forEach(function(t){ t.setAttribute('aria-selected','false'); });
+    tab.setAttribute('aria-selected','true');
+    renderPlatform(tab.getAttribute('data-platform'));
+  });
+});
+renderPlatform('android');
+
+// UPI ₹2,000 checker
+function checkUpi(){
+  var input = document.getElementById('upi-amount');
+  var out = document.getElementById('upi-result');
+  if(!input || !out) return;
+  var amt = parseFloat(input.value);
+  if(!amt || amt <= 0){ out.innerHTML = '<strong>Enter a valid amount</strong>Enter an order or fare amount above ₹0 to check it.'; return; }
+  amt = Math.round(amt);
+  if(amt <= 2000){
+    out.innerHTML = '<strong>✅ ₹' + amt.toLocaleString('en-IN') + ' — inside the free limit</strong>No gateway fee with open-source UPI and no MDR in the ₹2,000 fee-free band. This is the sweet spot for most food orders and short rides.';
+  } else {
+    var fee = Math.min(300, Math.round(amt * 0.004));
+    out.innerHTML = '<strong>⚠ ₹' + amt.toLocaleString('en-IN') + ' — above the ₹2,000 free limit</strong>Payment still works via UPI (normal ceiling up to ₹1 lakh), but under the NPCI framework a large merchant may pay 0.4% MDR — about ₹' + fee.toLocaleString('en-IN') + ' on this amount, capped at ₹300 — charged to the merchant, not the customer. Consider a licensed gateway for regular payments this size.';
+  }
+}
+var upiBtn = document.getElementById('upi-check-btn');
+if(upiBtn){ upiBtn.addEventListener('click', checkUpi); }
+var upiInput = document.getElementById('upi-amount');
+if(upiInput){ upiInput.addEventListener('input', checkUpi); upiInput.addEventListener('keydown', function(e){ if(e.key==='Enter'){ e.preventDefault(); checkUpi(); } }); }
+checkUpi();
+
+// Weak-signal simulator
+var SIGNAL_STATES = {
+  strong: { title: "📶 Strong signal — normal mode", body: "Requests go straight to the API. Live tracking updates every few seconds, UPI checkout opens instantly, and the queue stays empty.", queue: ["Queue: 0 pending", "Tracking: live", "Payments: normal"] },
+  weak: { title: "📶 Weak / flapping — degraded, not failed", body: "Banner shows “Weak connection”. Requests time out at 10–15s and retry with backoff + jitter. Tracking throttles and batches location pings. Nothing the user tapped is lost — it is marked Queued until the server confirms it.", queue: ["Queue: retrying with backoff", "Tracking: batched · last-known GPS shown", "Payments: check status before any retry"] },
+  offline: { title: "🚫 Offline — queued, and mesh takes the ride messages", body: "Banner shows “You're offline — saved on this phone”. Orders and ride requests sit in the local queue and sync on reconnect. For an active ride, the small critical messages (accept, arrived, pickup code) can switch to the Bitchat BLE mesh below; payments wait for a bank path or UPI Lite X / cash.", queue: ["Queue: saved on device", "Tracking: last-known GPS only", "Ride messages: BLE mesh fallback", "Payments: held — do not retry blindly"] }
+};
+function renderSignal(key){
+  var s = SIGNAL_STATES[key]; if(!s) return;
+  var screen = document.getElementById('signal-screen');
+  var q = document.getElementById('signal-queue');
+  if(screen) screen.innerHTML = '<strong>'+s.title+'</strong>'+s.body;
+  if(q) q.innerHTML = s.queue.map(function(x){ return '<span>'+x+'</span>'; }).join('');
+}
+document.querySelectorAll('.signal-btn[data-signal]').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.signal-btn[data-signal]').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    btn.setAttribute('aria-pressed','true');
+    renderSignal(btn.getAttribute('data-signal'));
+  });
+});
+renderSignal('strong');
+
+// Bitchat mesh hop visualiser
+function renderMesh(hops){
+  var chain = document.getElementById('mesh-chain');
+  var out = document.getElementById('mesh-result');
+  if(!chain || !out) return;
+  var labels = ['Rider','Relay','Relay','Relay','Relay','Relay','Relay','Driver'];
+  var icons = ['🧍','📱','📱','📱','📱','📱','📱','🚕'];
+  var total = hops + 1;
+  var html = '';
+  for(var i=0;i<total;i++){
+    var label = (i===0) ? 'Rider' : (i===total-1) ? 'Driver' : 'Relay phone';
+    var icon = (i===0) ? '🧍' : (i===total-1) ? '🚕' : '📱';
+    html += '<div class="mesh-node active"><div class="dot">'+icon+'</div><span>'+label+'</span></div>';
+    if(i<total-1) html += '<div class="mesh-link active"></div>';
+  }
+  chain.innerHTML = html;
+  var reach = hops * 50;
+  out.innerHTML = '<strong>'+hops+' hop'+(hops===1?'':'s')+' — rider to driver through '+(hops-1<0?0:hops-1)+' relay phone'+((hops-1)===1?'':'s')+'</strong>At roughly tens of metres of usable BLE range per hop, that is on the order of ~'+reach+' m of chain in a dense street — if every relay phone is present, has Bluetooth on, and runs the app. '+(hops>=7 ? '7 is Bitchat\u2019s documented maximum (TTL 7); beyond that the packet is dropped and the message waits in store-and-forward.' : 'Add more hops only while real phones fill them — an empty gap breaks the chain and the message waits in store-and-forward.');
+}
+document.querySelectorAll('.mesh-hop-btn').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.mesh-hop-btn').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    btn.setAttribute('aria-pressed','true');
+    renderMesh(parseInt(btn.getAttribute('data-hops'),10));
+  });
+});
+renderMesh(7);
+
+// Project filter
+document.querySelectorAll('.filter').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('.filter').forEach(function(b){ b.setAttribute('aria-pressed','false'); });
+    btn.setAttribute('aria-pressed','true');
+    var f = btn.getAttribute('data-filter');
+    var visible = 0;
+    document.querySelectorAll('.proj-card').forEach(function(card){
+      var show = (f==='all' || card.getAttribute('data-cat')===f);
+      card.style.display = show ? '' : 'none';
+      if(show) visible++;
+    });
+    document.getElementById('no-results').style.display = visible ? 'none' : 'block';
+  });
+});
+</script>
+</body>
+</html>
