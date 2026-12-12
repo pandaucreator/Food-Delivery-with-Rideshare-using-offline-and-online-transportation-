@@ -167,6 +167,40 @@
   .danger h3{color:var(--danger);margin-bottom:10px}
   .danger ul{margin:0;padding-left:20px;display:grid;gap:8px;font-size:.96rem}
 
+  /* Tea stall / outdoor + char */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .duo .panel-card{border-radius:20px;padding:26px;border:1px solid var(--line);background:var(--surface)}
+  .duo .panel-card.feature{background:var(--char);color:#f2ede1;border-color:var(--char)}
+  .duo .panel-card.feature p,.duo .panel-card.feature li span{color:#c9c0ab}
+  .duo h3{margin-bottom:10px}
+  .duo p{color:var(--muted);font-size:.96rem}
+  .duo ul{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px;font-size:.94rem}
+  .duo li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+  .duo li::before{content:"—";color:var(--husk);font-weight:700}
+  .duo li span{color:var(--muted)}
+  .rhythm{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px;margin-top:18px}
+  .rhythm h3{margin-bottom:6px}
+  .rhythm .sub{color:var(--muted);font-size:.94rem;margin-bottom:20px;max-width:44rem}
+  .lane{display:grid;grid-template-columns:92px 1fr;gap:14px;align-items:center;margin-top:12px}
+  .lane .who{font-family:"IBM Plex Mono",monospace;font-size:.82rem;font-weight:600}
+  .lane-track{display:grid;grid-template-columns:5fr 1fr 5fr;gap:6px}
+  .seg{border-radius:9px;padding:10px 12px;font-size:.82rem;font-weight:600;line-height:1.3;min-height:52px;display:flex;align-items:center}
+  .seg.boil{background:var(--flame);color:#fff}
+  @media (prefers-color-scheme: dark){ .seg.boil{color:#0d1526} }
+  .seg.reload{background:var(--husk-soft);color:var(--husk)}
+  .seg.idle{background:var(--surface2);color:var(--muted)}
+  .rhythm .note{margin-top:16px;font-size:.9rem;color:var(--muted)}
+  .setup{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:18px}
+  .setup div{background:var(--surface);padding:20px}
+  .setup b{display:block;margin-bottom:5px}
+  .setup span{color:var(--muted);font-size:.92rem}
+  .yield{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  .yield .y{background:var(--green-soft);border-radius:var(--radius);padding:22px}
+  .yield .num{font-family:"Source Serif 4",serif;font-size:1.7rem;font-weight:700;line-height:1.1}
+  .yield .lab{font-size:.88rem;color:var(--muted);margin-top:6px}
+  @media (max-width:880px){ .duo,.setup,.yield{grid-template-columns:1fr} .lane{grid-template-columns:1fr;gap:6px} }
+  @media (max-width:560px){ .lane-track{grid-template-columns:1fr} .seg{min-height:0} }
+
   details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 22px;margin-bottom:12px}
   summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
   details p{color:var(--muted);padding-bottom:18px;font-size:.95rem}
@@ -238,6 +272,8 @@
     <a href="#calculator">Calculator</a>
     <a href="#economics">Economics</a>
     <a href="#operating">Day-to-day operation</a>
+    <a href="#tea-stall">Tea stall &amp; outdoor</a>
+    <a href="#char-farm">Char for farm land</a>
     <a href="#siting">Siting &amp; safety</a>
     <a href="#github">GitHub folder</a>
   </div>
@@ -268,7 +304,7 @@
             <li><span class="n">2</span><div><b>Two-burner home cooking</b><span>The table-type / table-top remote-burner models let rice and viand cook simultaneously, with ball-valve flame control like a gas hob.</span></div></li>
             <li><span class="n">3</span><div><b>Water heating</b><span>Surplus heat at the end of a load heats water for bathing, tea or washing — the handbook’s households did exactly this.</span></div></li>
             <li><span class="n">4</span><div><b>Brownout / off-grid backup</b><span>The fan is only 16 W (single burner). A 12 V battery with a small inverter runs it through power cuts; AC/DC versions were in development.</span></div></li>
-            <li><span class="n">5</span><div><b>Char for the garden</b><span>Each load leaves char (17–35% of fuel weight) — a soil conditioner with high water-holding capacity — or, left longer, silica-rich ash.</span></div></li>
+            <li><span class="n">5</span><div><b>Char for the garden &amp; farm</b><span>Each load leaves char (17–35% of fuel weight) — a soil conditioner with high water-holding capacity — or, left longer, silica-rich ash. <a href="#char-farm">How to use it on land ↓</a></span></div></li>
           </ul>
           <div class="callout green"><b>Best residential fit</b>
           Homes near a rice mill or husk supply, with a ventilated “dirty kitchen” or outdoor cooking area, cooking 2–3 hours a day. About 1 tonne of husk per household per year replaces roughly 23 × 11 kg LPG cylinders by energy content.</div>
@@ -576,6 +612,108 @@
   </div>
 </section>
 
+<!-- ============ TEA STALL / OUTDOOR ============ -->
+<section id="tea-stall">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">Outdoor use</p>
+      <h2>Tea stall &amp; outdoor kitchen: yes — plan for the batch</h2>
+      <p>Outdoors is where this stove fits best. Open air deals with its biggest hazard — the unburned gas contains carbon monoxide — and keeps husk dust, char unloading and fly ash out of the house. The catch is not the location, it is the rhythm: this is batch equipment, not a continuous LPG flame.</p>
+    </div>
+
+    <div class="duo">
+      <article class="panel-card">
+        <h3>Outdoor home kitchen — the easy fit</h3>
+        <p>Family cooking already happens in batches, and one load was designed for exactly that: rice and two dishes in a single 40–50 minute run. A sheltered outdoor or semi-outdoor “dirty kitchen” is the handbook’s recommended setting.</p>
+        <ul>
+          <li><div><b>One unit is enough</b><br><span>Single-burner for a family of 4–6; two-burner remote model if you want two pots at once.</span></div></li>
+          <li><div><b>Downtime barely matters</b><br><span>Reloading between meals, not during them. Leftover heat warms bathing or washing water.</span></div></li>
+          <li><div><b>Mess stays outside</b><br><span>Husk sacks, char scooping and start-up odour never enter the main kitchen.</span></div></li>
+        </ul>
+      </article>
+      <article class="panel-card feature">
+        <h3>Tea stall — workable, with a workaround</h3>
+        <p>A stall needs a kettle ready whenever a customer arrives. One load runs about 40–50 minutes, then you must stop, discharge hot char, reload husks and relight — roughly 2 minutes to ignite and a couple more for usable gas. That gap is the whole design problem.</p>
+        <ul>
+          <li><div><b>Option A: two units alternating</b><br><span>One boils while the other is reloaded. Still cheap to run where husks are nearby.</span></div></li>
+          <li><div><b>Option B: institutional remote burner</b><br><span>Bigger reactor and burner for a larger kettle and longer runs, reactor set back from customers.</span></div></li>
+          <li><div><b>Keep a small LPG backup if service is non-stop</b><br><span>For peak rush or a wet-fuel day — the gasifier carries the base load and the fuel saving.</span></div></li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="rhythm" aria-label="Diagram of two gasifier units alternating so one is always boiling">
+      <h3>The two-unit stall rhythm</h3>
+      <p class="sub">Stagger the loads by about half a cycle and there is always a live flame. Each lane is one unit; the short amber block is discharge, reload and relight.</p>
+      <div class="lane"><span class="who">Unit A</span><div class="lane-track">
+        <div class="seg boil">Boiling — load 1<br>≈45 min</div><div class="seg reload">Reload</div><div class="seg boil">Boiling — load 2<br>≈45 min</div>
+      </div></div>
+      <div class="lane"><span class="who">Unit B</span><div class="lane-track">
+        <div class="seg idle">Standby / warming</div><div class="seg boil" style="grid-column:span 2">Boiling — covers Unit A’s reload, then takes the next rush</div>
+      </div></div>
+      <p class="note">Times are the handbook’s per-load runtimes (46–51 min single-burner, 40–45 min two-burner). A single unit at a busy stall will leave customers waiting at every reload — that, not heat output, is the limit.</p>
+    </div>
+
+    <div class="setup">
+      <div><b>Shelter overhead</b><span>Rain kills dry husks and disturbs the flame. A roof or tarpaulin over stove and fuel store, open at the sides for air.</span></div>
+      <div><b>Stable, non-flammable base</b><span>Level ground or a masonry/metal stand. The reactor body gets hot — keep customers and children back from it, shield fitted.</span></div>
+      <div><b>Dry husk storage at hand</b><span>Sacks off the ground under cover, beside the stove. Wet husk will not gasify properly and smokes.</span></div>
+      <div><b>Fan power</b><span>Only about 16 W (single-burner) to 44 W (blower models) — mains, or a 12 V battery with a small inverter for power cuts.</span></div>
+      <div><b>Wind protection</b><span>Wind can disturb the flame and the descending burn zone. A wind shield on the exposed side, without sealing off ventilation.</span></div>
+      <div><b>Char spot away from customers</b><span>Metal container for hot char discharge, clear of the serving counter and of dry husk storage.</span></div>
+    </div>
+
+    <div class="callout amber"><b>Verdict</b>
+    Outdoor kitchen: an unqualified yes — it is the intended setting. Tea stall: yes if husks are cheap and close, you run two units or the institutional model, and someone owns the reload routine. If you need an instant, unattended, all-day flame with no staff time, LPG still wins that specific job.</div>
+  </div>
+</section>
+
+<!-- ============ CHAR FOR FARM ============ -->
+<section id="char-farm">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="kicker">After the flame</p>
+      <h2>Char back to farm land</h2>
+      <p>Yes — the handbook says so directly: gasified rice husks become char, a good soil conditioner because of its high water-holding capacity. The fuel loop closes where it started: husk from the mill, flame for cooking, char back to the field. The key is discharging it as char, not burning it all the way to ash.</p>
+    </div>
+
+    <div class="split">
+      <div>
+        <h3>How to use it on land</h3>
+        <ul class="use-list">
+          <li><span class="n">1</span><div><b>Discharge as char, then cool it fully</b><span>Stop at the end of the cooking load and scoop char into a metal container. Spread it to stop smouldering and let it cool completely — never bag or heap it hot.</span></div></li>
+          <li><span class="n">2</span><div><b>Crush it</b><span>Break up clumps so it mixes evenly through soil or compost instead of sitting in pockets.</span></div></li>
+          <li><span class="n">3</span><div><b>Mix it in — don’t dump it pure</b><span>Blend into compost, manure or topsoil. Char holds water and improves soil structure; it is a conditioner, not a fertiliser on its own.</span></div></li>
+          <li><span class="n">4</span><div><b>Feed the crop separately</b><span>Crops still need nitrogen and other nutrients from manure, compost or fertiliser. Char helps the soil keep water and nutrients, it does not replace them.</span></div></li>
+          <li><span class="n">5</span><div><b>Trial a small plot first</b><span>Rice husk char is silica-rich and can shift soil pH. Compare a treated strip against an untreated one for a season before spreading it widely.</span></div></li>
+        </ul>
+      </div>
+      <div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Residue</th><th>How you get it</th><th>Use</th></tr></thead>
+            <tbody>
+              <tr><td data-l="">Char</td><td data-l="How">Discharge at end of the normal cooking load</td><td data-l="Use">Soil conditioner — high water-holding capacity, soil structure, compost ingredient</td></tr>
+              <tr><td data-l="">Ash</td><td data-l="How">Leave it burning longer until char burns away</td><td data-l="Use">Silica-rich refractory / insulation material — not the farm product</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout green"><b>For a stall or canteen, char is a second product</b>
+        A tea stall or canteen produces char every cycle, all day. Bagged cooled char can go to nearby farms, nurseries and home gardens — or back to the same farmers who supplied the paddy. It turns a disposal chore into part of the economics, alongside the fuel saving.</div>
+        <div class="callout amber"><b>Handle with care</b>
+        Hot char is a fire risk near dry husk storage, and fine char dust should not be breathed in while scooping and crushing. Cool it, keep it slightly damp when handling if dust is a problem, and store it away from fuel sacks.</div>
+      </div>
+    </div>
+
+    <div class="yield">
+      <div class="y"><div class="num">17–35%</div><div class="lab">Of fuel weight comes back as char, per the handbook’s test range</div></div>
+      <div class="y"><div class="num">≈0.2–0.5 kg</div><div class="lab">Char from one 1.3 kg single-burner home load (estimate from that range)</div></div>
+      <div class="y"><div class="num">≈5–9.5 kg/day</div><div class="lab">Char from a two-burner unit cooking 8 hrs/day, e.g. a busy stall (estimate)</div></div>
+    </div>
+    <p class="muted" style="margin-top:14px;font-size:.88rem">Yield figures are arithmetic from the handbook’s 17–35% char range and its burn rates — your actual yield depends on husk, load and when you discharge. Weigh a few loads before promising char quantities to a buyer or a farm plan.</p>
+  </div>
+</section>
+
 <!-- ============ SITING & SAFETY ============ -->
 <section id="siting">
   <div class="wrap">
@@ -633,7 +771,7 @@
     <div class="sec-head">
       <p class="kicker">Project files</p>
       <h2>GitHub folder for this space</h2>
-      <p>This is the proposed folder structure for attaching this space to your GitHub repo, separate from the food-delivery space — page, images and a README that credits the handbook and summarises residential vs commercial use. The push itself is done from your GitHub-connected chat; this page does not upload anything.</p>
+      <p>This is the proposed folder structure for attaching this space to your GitHub repo, separate from the food-delivery space — page, images and a README that credits the handbook and summarises residential vs commercial use, tea stall / outdoor kitchen use, and char for farm land. The push itself is done from your GitHub-connected chat; this page does not upload anything.</p>
     </div>
     <div class="split">
       <pre>belonio-rice-husk-gasifier/
@@ -657,7 +795,12 @@ Central Philippine University, Iloilo City.
 
 - Home: single / two-burner, family of 4-6
 - Commercial: institutional remote burner
-  for restaurants, hotels, schools, canteens</pre>
+  for restaurants, hotels, schools, canteens
+- Outdoor: tea stall (two units alternating
+  or institutional model) and outdoor kitchen
+- Char: soil conditioner for farm land —
+  discharge as char, cool, crush, mix into
+  compost/soil; not a fertiliser on its own</pre>
         <button class="btn" id="copyBtn" type="button" style="margin-top:14px">Copy README text</button>
         <span class="muted" id="copyMsg" style="margin-left:10px;font-size:.9rem"></span>
       </div>
